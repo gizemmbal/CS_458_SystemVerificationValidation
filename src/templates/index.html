@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CS458 Geographic Calculator</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="title">CS458 Geographic Calculator</div>
+
+    <!-- Latitude Row -->
+    <div class="coord-row">
+        <label for="lat">Latitude:</label>
+        <input id="lat" type="number" step="any">
+        <button class="desktop-only" onclick="clearForm()">Clear</button>
+    </div>
+
+    <!-- Longitude Row -->
+    <div class="coord-row">
+        <label for="lon">Longitude:</label>
+        <input id="lon" type="number" step="any">
+        <button class="desktop-only" onclick="getGPS()">Use My GPS Location</button>
+    </div>
+
+    <!-- Mobile buttons -->
+    <div class="mobile-buttons">
+        <button onclick="clearForm()">Clear</button>
+        <button onclick="getGPS()">Use My GPS Location</button>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="actions-grid">
+        <button id="btn-north-pole" onclick="distanceNorthPole()">Distance to North Pole</button>
+        <button id="btn-moon-distance" onclick="distanceMoon()">Distance to Moon Core</button>
+        <button id="btn-show-country" onclick="showCountry()">Show Country</button>
+    </div>
+
+    <div class="result-title">Result</div>
+    <div id="output" class="result"></div>
+
+    <div class="map-wrapper">
+        <div id="map"></div>
+        <div id="map-fade" class="map-fade hidden"></div>
+
+        <div id="map-overlay" class="map-overlay hidden">
+            <div class="error-icon">⚠</div>
+        </div>
+    </div>
+
+    <div id="map-error" class="map-error hidden"></div>
+
+</div>
+
+<script src="/static/app.js"></script>
+<script>
+    function mapLoaded() {
+        initMap();
+        autoLocateUser();
+    }
+</script>
+<script
+    src="https://maps.googleapis.com/maps/api/js?key={{ google_api_key }}&callback=initMap"
+    async defer
+    onerror="googleMapsLoadError()">
+</script>
+
+</body>
+</html>

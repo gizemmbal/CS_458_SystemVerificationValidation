@@ -1,0 +1,178 @@
+.hidden { display: none !important; }
+
+/* Main container */
+body {
+    margin: 0;
+    background: #f2f2f2;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    max-width: 700px;
+    margin: 40px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.15);
+}
+
+/* Title */
+.title {
+    text-align: center;
+    font-size: 26px;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+/* Desktop 3-column layout */
+.coord-row {
+    display: grid;
+    grid-template-columns: 140px 1fr 180px;
+    gap: 14px;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+label {
+    font-weight: bold;
+}
+
+input {
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 6px;
+    border: 1px solid #bbb;
+}
+
+button {
+    padding: 12px;
+    font-size: 15px;
+    border: none;
+    border-radius: 6px;
+    background: #007bff;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #0056b3;
+}
+
+/* ------------------------------ */
+/* MOBILE LAYOUT RULES            */
+/* ------------------------------ */
+
+.desktop-only {
+    display: block;
+}
+
+.mobile-buttons {
+    display: none;
+}
+
+@media (max-width: 750px) {
+
+    /* Convert rows into label + input only */
+    .coord-row {
+        grid-template-columns: 1fr;
+    }
+
+    /* Desktop buttons disappear on mobile */
+    .desktop-only {
+        display: none;
+    }
+
+    /* Mobile button group */
+    .mobile-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-bottom: 25px;
+    }
+
+    .mobile-buttons button {
+        width: 100%;
+    }
+}
+
+/* Action buttons */
+.actions-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 20px;
+}
+
+@media (max-width: 750px) {
+    .actions-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Map */
+.map-wrapper {
+    position: relative;
+    margin-top: 25px;
+}
+
+#map {
+    width: 100%;
+    height: 250px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+.map-fade {
+    position: absolute;
+    inset: 0;
+    background: rgba(200,200,200,0.5);
+    backdrop-filter: blur(4px);
+    border-radius: 8px;
+    opacity: 0;
+    transition: 0.3s;
+}
+.map-fade.show {
+    opacity: 1;
+}
+
+.map-overlay {
+    position: absolute;
+    inset: 0;
+    border-radius: 8px;
+    background: rgba(255,0,0,0.25);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: 0.3s;
+}
+.map-overlay.show {
+    opacity: 1;
+}
+
+.error-icon {
+    font-size: 60px;
+    animation: pulse 1.4s infinite ease-in-out;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 0.7; }
+    50% { transform: scale(1.25); opacity: 1; }
+    100% { transform: scale(1); opacity: 0.7; }
+}
+
+.result-title {
+    margin-top: 20px;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.result {
+    background: #ffffffcc;   /* yarı şeffaf beyaz */
+    border: 1px solid #ddd;
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    min-height: 40px;
+    font-size: 17px;
+}

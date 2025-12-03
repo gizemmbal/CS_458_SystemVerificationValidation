@@ -1,0 +1,5 @@
+pytest
+Flask
+ephem
+selenium>=4.6.0
+webdriver-manager
